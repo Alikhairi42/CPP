@@ -68,7 +68,6 @@ Account::Account(int initial_deposit)
               << ";created" << std::endl;
 }
 
-
 Account::~Account()
 {
     _displayTimestamp();

@@ -1,11 +1,21 @@
-#include <iostream>
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   megaphone.cpp                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: a-khairi <a-khairi@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/10/01 12:10:19 by a-khairi          #+#    #+#             */
+/*   Updated: 2025/10/01 12:10:19 by a-khairi         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
-using namespace std;
+#include <iostream>
 
 int main (int ac , char **av)
 {
     if (ac == 1)
-        return(cout <<"* LOUD AND UNBEARABLE FEEDBACK NOISE *"<< endl,0);
+        return(std::cout <<"* LOUD AND UNBEARABLE FEEDBACK NOISE *"<< std::endl,0);
     int i;
     int j = 1;
     while (av[j])
@@ -17,9 +27,9 @@ int main (int ac , char **av)
                 av[j][i] -=32;
             i++;
         }
-        cout << av[j];
+        std::cout << av[j];
     j++;
     }
-    cout << endl;
+    std::cout << std::endl;
     return(0);
 }

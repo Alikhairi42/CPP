@@ -1,5 +1,5 @@
 NAME = phonebook
-CC = c++
+CC = g++
 CFLAGS = -Wall -Wextra -Werror -std=c++98
 SRCS = PhoneBook.cpp 
 OBJS = $(SRCS:.cpp=.o)
