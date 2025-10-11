@@ -112,25 +112,33 @@ void Account::makeDeposit(int deposit)
               << ";nb_deposits:" << _nbDeposits
               << std::endl;
 }
+int	Account::checkAmount(void) const
+{
+    return(_amount);
+}
 
 bool Account::makeWithdrawal(int withdrawal)
 {
     int p_amount = _amount;
 
-    if (withdrawal > _amount)
+    _displayTimestamp();
+    std::cout << " index:" << _accountIndex
+              << ";p_amount:" << p_amount
+              << ";withdrawal:";
+    if (withdrawal > checkAmount())
+    {
+        std::cout << "refused" << std::endl;
         return false;
-
+    }
     _amount -= withdrawal;
     _nbWithdrawals++;
     _totalAmount -= withdrawal;
     _totalNbWithdrawals++;
 
-    _displayTimestamp();
-    std::cout << " index:" << _accountIndex
-              << ";p_amount:" << p_amount
-              << ";withdrawal:" << withdrawal
+    std::cout << withdrawal
               << ";amount:" << _amount
               << ";nb_withdrawals:" << _nbWithdrawals
               << std::endl;
     return true;
 }
+

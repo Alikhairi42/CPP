@@ -23,11 +23,9 @@ int main (int ac , char **av)
         i = 0;
         while (av[j][i])
         {
-            if (av[j][i] >= 'a' && av[j][i] <= 'z')
-                av[j][i] -=32;
+            std::cout << (char)std::toupper(av[j][i]);
             i++;
         }
-        std::cout << av[j];
     j++;
     }
     std::cout << std::endl;

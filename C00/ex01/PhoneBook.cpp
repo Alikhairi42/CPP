@@ -101,7 +101,7 @@ void PhoneBook::display_contact()
         for (int i = 0 ;line[i]; i++)
         {
             if (!isdigit(line[i]) || line.empty()) {
-                std::cout << "Error: index must be a number" << std::endl;
+                std::cerr << "Error: index must be a number" << std::endl;
                 return;
             }
         }
@@ -124,6 +124,8 @@ int main()
 
     while (1) 
     {
+        if(std::cin.eof())
+            break;
         std::cout << "Enter command (ADD, SEARCH, EXIT): ";
         std::getline(std::cin, input);
 
