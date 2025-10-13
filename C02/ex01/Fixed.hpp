@@ -6,13 +6,14 @@
 /*   By: a-khairi <a-khairi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/11 17:21:20 by a-khairi          #+#    #+#             */
-/*   Updated: 2025/10/11 17:48:56 by a-khairi         ###   ########.fr       */
+/*   Updated: 2025/10/13 09:18:51 by a-khairi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef FIXED_HPP
 #define FIXED_HPP
 #include <iostream>
+#include <cmath>
 
 class Fixed
 {

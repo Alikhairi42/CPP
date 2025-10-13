@@ -6,7 +6,7 @@
 /*   By: a-khairi <a-khairi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/11 17:21:08 by a-khairi          #+#    #+#             */
-/*   Updated: 2025/10/11 17:48:43 by a-khairi         ###   ########.fr       */
+/*   Updated: 2025/10/13 09:29:21 by a-khairi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,27 +21,31 @@ int Fixed::getRawBits() const
 Fixed::Fixed(const int num)
 {
     std::cout << "Int constructor called" << std::endl;
+    _fixedPointValue = 256 * num;
 }
 Fixed::Fixed(const float num)
 {
-    std::cout << "Int constructor called" << std::endl;
+    std::cout << "float constructor called" << std::endl;
+    _fixedPointValue = roundf(num * 256);
 }
 Fixed::Fixed(const Fixed &other)
 {
     std::cout << "Copy constructor called" << std::endl;
+    _fixedPointValue = other._fixedPointValue;
 }
 Fixed &Fixed::operator=(const Fixed &other) 
 {
     std::cout << "Copy assignment operator called" << std::endl;
-    return *this;
+      _fixedPointValue = other._fixedPointValue;
+      return *this;
 }
 float Fixed::toFloat(void) const 
 { 
-    return _fixedPointValue / 256.0f;
+    return (float)_fixedPointValue / 256;
 }
 int Fixed::toInt(void) const 
 {
-    return _fixedPointValue >> _fractionalBits;
+     return _fixedPointValue / 256;
 }
 
 void Fixed::setRawBits(int const raw)
