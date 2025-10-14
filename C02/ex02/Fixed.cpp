@@ -6,7 +6,7 @@
 /*   By: a-khairi <a-khairi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 09:56:18 by a-khairi          #+#    #+#             */
-/*   Updated: 2025/10/13 14:25:34 by a-khairi         ###   ########.fr       */
+/*   Updated: 2025/10/14 10:28:03 by a-khairi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,14 +79,12 @@ Fixed &Fixed::operator++(int)
     _fixedPointvalue++;
     return *this;
 }
-
 Fixed Fixed::operator++()
 {
     Fixed tmp = *this;           
     this->_fixedPointvalue++;    
     return tmp;                
 }
-
 Fixed &Fixed::operator--(int)
 {
     _fixedPointvalue--;
