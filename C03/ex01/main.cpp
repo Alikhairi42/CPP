@@ -6,7 +6,16 @@
 /*   By: a-khairi <a-khairi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/20 15:06:04 by a-khairi          #+#    #+#             */
-/*   Updated: 2025/10/20 15:06:05 by a-khairi         ###   ########.fr       */
+/*   Updated: 2025/10/20 22:31:15 by a-khairi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "ScavTrap.hpp"
+
+int main()
+{
+    ScavTrap st("Guardian");
+
+    st.guardGate();
+    return 0;
+}

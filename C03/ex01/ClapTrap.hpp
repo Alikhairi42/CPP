@@ -6,7 +6,7 @@
 /*   By: a-khairi <a-khairi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/20 15:05:53 by a-khairi          #+#    #+#             */
-/*   Updated: 2025/10/20 15:05:55 by a-khairi         ###   ########.fr       */
+/*   Updated: 2025/10/20 22:47:04 by a-khairi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@
 
 class ClapTrap
 {
-    private:
+    protected:
         std::string Name;
         int Hit_points;
         int Energy_points;
