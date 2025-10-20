@@ -1,0 +1,72 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ClapTrap.cpp                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: a-khairi <a-khairi@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/10/20 11:16:52 by a-khairi          #+#    #+#             */
+/*   Updated: 2025/10/20 15:03:08 by a-khairi         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "ClapTrap.hpp"
+
+ClapTrap::ClapTrap(std::string Name_) : Name(Name_), Hit_points(10) 
+            ,Energy_points(10) ,Attack_damage(0) 
+{
+    std::cout<< "ClapTrap " << Name << " constructed!"<< std::endl;
+}
+
+ClapTrap::~ClapTrap() 
+{
+    std::cout<< "ClapTrap " << Name << " destroyed!"<< std::endl;
+}
+
+void ClapTrap::attack(const std::string &target)
+{
+    if (Hit_points <= 0 || Energy_points <= 0)
+    {
+        std::cout << "ClapTrap " << Name 
+                  << " cannot attack because it's out of energy or dead!" 
+                  << std::endl;
+    }
+    else
+    {
+        Energy_points--;
+        std::cout << "ClapTrap " << Name << " attacks " << target 
+                  << ", causing " << Attack_damage << " points of damage!" 
+                  << std::endl;
+    }
+}
+
+void ClapTrap::takeDamage(unsigned int amount)
+{
+    if (Hit_points > 0)
+    {
+        if (amount >= Hit_points)
+            Hit_points = 0;
+        else
+            Hit_points -= amount;
+
+        std::cout << "ClapTrap " << Name << " takes " 
+                  << amount << " points of damage!" << std::endl;
+    }
+}
+
+void ClapTrap::beRepaired(unsigned int amount)
+{
+    if (Hit_points > 0 && Energy_points > 0)
+    {
+        Energy_points--;
+        Hit_points += amount;
+        std::cout << "ClapTrap " << Name 
+                  << " repairs itself, recovering " 
+                  << amount << " hit points!" << std::endl;
+    }
+}
+void ClapTrap::setAttackDamage(unsigned int attack)
+{
+    Attack_damage = attack;
+}
+
