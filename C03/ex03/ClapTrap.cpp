@@ -6,7 +6,7 @@
 /*   By: a-khairi <a-khairi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/21 18:15:54 by a-khairi          #+#    #+#             */
-/*   Updated: 2025/10/21 18:15:56 by a-khairi         ###   ########.fr       */
+/*   Updated: 2025/10/22 12:00:46 by a-khairi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,4 +68,8 @@ void ClapTrap::beRepaired(unsigned int amount)
 void ClapTrap::setAttackDamage(unsigned int attack)
 {
     Attack_damage = attack;
+}
+std::string ClapTrap::get_name()
+{
+    return Name;
 }
