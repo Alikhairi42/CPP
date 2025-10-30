@@ -24,28 +24,38 @@ void Harl::warning() {
 void Harl::error() {
     std::cout << "[ERROR] This is unacceptable! I want to speak to the manager now." << std::endl;
 }
-void Harl:: complain (std::string level)
+void Harl::complain(std::string level)
 {
-    Harl har;
     std::string all[4] = {"DEBUG","INFO","WARNING","ERROR"};
-    void(Harl::*ptr[4])()= {&Harl::debug,&Harl::info,&Harl::warning,&Harl::error};
+    void (Harl::*ptr[4])() = {&Harl::debug, &Harl::info, &Harl::warning, &Harl::error};
+
     int i = 0;
     while (i < 4)
     {
-        if(all[i] == level)
-            break;            
+        if (all[i] == level)
+            break;
         i++;
     }
-    switch (i) 
+
+    switch (i)
     {
         case 0:
-            (har.*ptr[i])();
+            (this->*ptr[0])();
+            (this->*ptr[1])();
+            (this->*ptr[2])();
+            (this->*ptr[3])();
+            break;
         case 1:
-            (har.*ptr[i])();
+            (this->*ptr[1])();
+            (this->*ptr[2])();
+            (this->*ptr[3])();
+            break;
         case 2:
-            (har.*ptr[i])();
+            (this->*ptr[2])();
+            (this->*ptr[3])();
+            break;
         case 3:
-           (har.*ptr[i])();
+            (this->*ptr[3])();
             break;
         default:
             std::cout << "[ Probably complaining about insignificant problems ]\n";

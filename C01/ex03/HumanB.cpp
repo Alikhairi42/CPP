@@ -13,7 +13,7 @@
 #include "HumanB.hpp"
 
 HumanB::HumanB(std::string name_)
-: name(name_), weapon(nullptr) {}
+: name(name_), weapon(NULL) {}
 void HumanB::attack()
 {
     if (weapon)
