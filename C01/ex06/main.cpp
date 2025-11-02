@@ -14,7 +14,7 @@
 int main(int ac ,char **av) 
 {
     if (ac != 2)
-        return(std::cout <<"Error :"<< std:: endl,1);
+        return(std::cout <<"Error: Wrong number of arguments"<< std:: endl,1);
     Harl harl;
     harl.complain(av[1]);
     return 0;
