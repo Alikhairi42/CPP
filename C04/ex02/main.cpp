@@ -1,0 +1,33 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main.cpp                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: a-khairi <a-khairi@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/10/27 00:43:20 by a-khairi          #+#    #+#             */
+/*   Updated: 2025/10/27 00:43:20 by a-khairi         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "animal.hpp"
+#include "WrongAnimal.hpp"
+
+int main()
+{
+    Cat kitty;
+    Dog doggy;
+
+    Animal ali;
+    Animal* animals[2];
+    animals[0] = &kitty;
+    animals[1] = &doggy;
+
+    for (int i = 0; i < 2; ++i)
+    {
+        std::cout << animals[i]->getType() << " says: ";
+        animals[i]->makeSound();
+    }
+
+    return 0;
+}

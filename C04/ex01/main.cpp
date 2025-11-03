@@ -13,8 +13,6 @@
 #include "animal.hpp"
 #include "Brain.hpp"
 
-
-
 int main()
 {
     const int size = 4;
