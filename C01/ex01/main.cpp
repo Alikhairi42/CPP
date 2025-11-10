@@ -15,10 +15,11 @@
 int main ()
 {
     int N;
+    int i;
 
+    i = 0;
     N = 10;
     Zombie *horde = zombieHorde(N,"ali");
-    int i = 0;
     while (i < N)
         horde[i++].announce();
     delete[] horde;

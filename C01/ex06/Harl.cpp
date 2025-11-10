@@ -41,19 +41,13 @@ void Harl::complain(std::string level)
     {
         case 0:
             (this->*ptr[0])();
-            (this->*ptr[1])();
-            (this->*ptr[2])();
-            (this->*ptr[3])();
-            break;
+            // fallthrough
         case 1:
             (this->*ptr[1])();
-            (this->*ptr[2])();
-            (this->*ptr[3])();
-            break;
+            // fallthrough
         case 2:
             (this->*ptr[2])();
-            (this->*ptr[3])();
-            break;
+            // fallthrough
         case 3:
             (this->*ptr[3])();
             break;
