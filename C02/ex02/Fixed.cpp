@@ -6,11 +6,13 @@
 /*   By: a-khairi <a-khairi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 09:56:18 by a-khairi          #+#    #+#             */
-/*   Updated: 2025/10/14 10:28:03 by a-khairi         ###   ########.fr       */
+/*   Updated: 2025/11/10 19:58:01 by a-khairi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Fixed.hpp"
+
+const int Fixed::_fractionalBits = 8;
 
 Fixed::Fixed(const int num)
 {
@@ -116,22 +118,34 @@ Fixed Fixed::operator/(const Fixed &other) const
 //---------------------------------------------------------//
 Fixed &Fixed::min(Fixed &a, Fixed &b)
 {
-    return (a < b) ? a : b;
+       if (a < b)
+        return a;
+    else
+        return b;
 }
 
 Fixed &Fixed::max(Fixed &a, Fixed &b)
 {
-    return (a > b) ? a : b;
+       if (a > b)
+        return a;
+    else
+        return b;
 }
 
 const Fixed &Fixed::min(const Fixed &a, const Fixed &b)
 {
-    return (a < b) ? a : b;
+    if (a < b)
+        return a;
+    else
+        return b;
 }
 
 const Fixed &Fixed::max(const Fixed &a, const Fixed &b)
 {
-    return (a > b) ? a : b;
+    if (a > b)
+        return a;
+    else
+        return b;
 }
 std::ostream &operator<<(std::ostream &out, const Fixed &value) 
 {

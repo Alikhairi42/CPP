@@ -6,7 +6,7 @@
 /*   By: a-khairi <a-khairi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 09:56:23 by a-khairi          #+#    #+#             */
-/*   Updated: 2025/10/13 14:22:35 by a-khairi         ###   ########.fr       */
+/*   Updated: 2025/11/10 19:52:28 by a-khairi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ class Fixed
 {
     private:
         int _fixedPointvalue;
-        static const int _fractionalBits = 8;
+        static const int _fractionalBits;
     public :
         Fixed();                      
         Fixed(const int num);          

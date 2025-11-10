@@ -6,12 +6,13 @@
 /*   By: a-khairi <a-khairi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/11 17:21:08 by a-khairi          #+#    #+#             */
-/*   Updated: 2025/10/13 09:29:21 by a-khairi         ###   ########.fr       */
+/*   Updated: 2025/11/10 18:40:42 by a-khairi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Fixed.hpp"
 
+const int Fixed::_fractionalBits = 8;
 int Fixed::getRawBits() const
 {
     std::cout << "getRawBits member function called" << std::endl;
@@ -21,7 +22,7 @@ int Fixed::getRawBits() const
 Fixed::Fixed(const int num)
 {
     std::cout << "Int constructor called" << std::endl;
-    _fixedPointValue = 256 * num;
+    _fixedPointValue = 256 * num;// _fixedPointValue = num << _fractionalBits sheft lift //same as *
 }
 Fixed::Fixed(const float num)
 {
