@@ -6,7 +6,7 @@
 /*   By: a-khairi <a-khairi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 09:56:18 by a-khairi          #+#    #+#             */
-/*   Updated: 2025/11/10 19:58:01 by a-khairi         ###   ########.fr       */
+/*   Updated: 2025/11/11 14:41:48 by a-khairi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,9 @@ int Fixed::toInt(void) const
 {
      return _fixedPointvalue / 256;
 }
+
 //---------------------------------------------------//
+
 bool Fixed::operator>(const Fixed &other)const
 {
     return this->_fixedPointvalue > other._fixedPointvalue;
@@ -76,27 +78,27 @@ bool Fixed::operator!=(const Fixed &other)const
     return this->_fixedPointvalue != other._fixedPointvalue;
 }
 ///-------------------------------------------------------//
-Fixed &Fixed::operator++(int) 
+Fixed &Fixed::operator++()
 {
     _fixedPointvalue++;
     return *this;
 }
-Fixed Fixed::operator++()
-{
-    Fixed tmp = *this;           
-    this->_fixedPointvalue++;    
-    return tmp;                
-}
-Fixed &Fixed::operator--(int)
-{
-    _fixedPointvalue--;
-    return(*this);
-}
-Fixed Fixed::operator--()
+Fixed Fixed::operator++(int)
 {
     Fixed tmp = *this;
-    this->_fixedPointvalue--;
-    return(tmp);
+    _fixedPointvalue++;
+    return tmp;
+}
+Fixed &Fixed::operator--()
+{
+    _fixedPointvalue--;
+    return *this;
+}
+Fixed Fixed::operator--(int)
+{
+    Fixed tmp = *this;
+    _fixedPointvalue--;
+    return tmp;
 }
 //------------------------------------------------------------//
 Fixed Fixed::operator+(const Fixed &other) const

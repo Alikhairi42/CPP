@@ -6,7 +6,7 @@
 /*   By: a-khairi <a-khairi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/15 13:57:29 by a-khairi          #+#    #+#             */
-/*   Updated: 2025/10/15 16:05:36 by a-khairi         ###   ########.fr       */
+/*   Updated: 2025/11/10 21:05:59 by a-khairi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,4 +37,3 @@ bool bsp(Point const a, Point const b, Point const c, Point const point)
     else
         return false;
 }
-

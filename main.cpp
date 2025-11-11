@@ -1,25 +1,21 @@
 #include <iostream> 
 using namespace std; 
 
-class A { 
-public: 
-	void show() 
-	{ 
-		cout << "Hello from A \n"; 
-	} 
-}; 
+#include <iostream>
+class FixedArray {
+private:
+    int arr[5];
+public:
+    FixedArray() { for(int i=0;i<5;i++) arr[i]=i; }
 
-class B : public virtual A { 
-}; 
+    // overload dyal []
+    int& operator[](int index) {
+        return arr[index];
+    }
+};
 
-class C : public virtual A { 
-}; 
-
-class D : public B, public C { 
-}; 
-
-int main() 
-{ 
-	D object; 
-	object.show(); 
+int main() {
+    FixedArray f;
+    f[2] = 10;  // katbdel value f index 2
+    std::cout << f[2] << std::endl; // 10
 }

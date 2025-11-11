@@ -6,7 +6,7 @@
 /*   By: a-khairi <a-khairi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 12:59:21 by a-khairi          #+#    #+#             */
-/*   Updated: 2025/10/14 14:05:35 by a-khairi         ###   ########.fr       */
+/*   Updated: 2025/11/10 21:05:38 by a-khairi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,6 +94,7 @@ Fixed Fixed::operator--()
     return(tmp);
 }
 //------------------------------------------------------------//
+
 Fixed Fixed::operator+(const Fixed &other) const
 {
     return Fixed(this->toFloat() + other.toFloat());
@@ -110,29 +111,39 @@ Fixed Fixed::operator/(const Fixed &other) const
 {
     return Fixed(this->toFloat() / other.toFloat());
 }
+
 //---------------------------------------------------------//
+
 Fixed &Fixed::min(Fixed &a, Fixed &b)
 {
-    return (a < b) ? a : b;
+       if (a < b)
+        return a;
+    else
+        return b;
 }
-
 Fixed &Fixed::max(Fixed &a, Fixed &b)
 {
-    return (a > b) ? a : b;
+       if (a > b)
+        return a;
+    else
+        return b;
 }
-
 const Fixed &Fixed::min(const Fixed &a, const Fixed &b)
 {
-    return (a < b) ? a : b;
+    if (a < b)
+        return a;
+    else
+        return b;
 }
-
 const Fixed &Fixed::max(const Fixed &a, const Fixed &b)
 {
-    return (a > b) ? a : b;
+    if (a > b)
+        return a;
+    else
+        return b;
 }
 std::ostream &operator<<(std::ostream &out, const Fixed &value) 
 {
     out << value.toFloat();
     return out;
 }
-

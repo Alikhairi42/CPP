@@ -6,7 +6,7 @@
 /*   By: a-khairi <a-khairi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 09:56:23 by a-khairi          #+#    #+#             */
-/*   Updated: 2025/11/10 19:52:28 by a-khairi         ###   ########.fr       */
+/*   Updated: 2025/11/11 14:38:07 by a-khairi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,10 +33,10 @@ class Fixed
         bool operator>=(const Fixed &other)const;
         bool operator==(const Fixed &other)const;
         bool operator!=(const Fixed &other)const;
-        Fixed operator++();// post
-        Fixed& operator++(int);//pre
-        Fixed operator--();// post
-        Fixed& operator--(int);//pre
+        Fixed &operator++();// pre
+        Fixed operator++(int);//post
+        Fixed &operator--();//pre
+        Fixed operator--(int);//post
         Fixed operator+(const Fixed &other) const;
         Fixed operator-(const Fixed &other) const;
         Fixed operator*(const Fixed &other) const;
