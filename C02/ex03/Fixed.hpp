@@ -19,7 +19,7 @@ class Fixed
 {
     private:
         int _fixedPointvalue;
-        static const int _fractionalBits = 8;
+        static const int _fractionalBits;
     public:
         Fixed();
         Fixed(const int num);

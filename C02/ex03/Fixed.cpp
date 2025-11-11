@@ -12,6 +12,8 @@
 
 #include "Fixed.hpp"
 
+const int Fixed::_fractionalBits = 8;
+
 Fixed::Fixed(const int num)
 {
     _fixedPointvalue = 256 * num;

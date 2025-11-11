@@ -29,3 +29,19 @@ void ScavTrap::guardGate()
 {
     std::cout << "ScavTrap " << Name << " is now in Gate keeper mode!" << std::endl;
 }
+void ScavTrap::attack(const std::string &target)
+{
+    if (Hit_points <= 0 || Energy_points <= 0)
+    {
+        std::cout << "ScavTrap " << Name 
+                  << " cannot attack because it's out of energy or destroyed!" 
+                  << std::endl;
+    }
+    else
+    {
+        Energy_points--;
+        std::cout << "ScavTrap " << Name << " launches a powerful attack on " 
+                  << target << ", causing " << Attack_damage 
+                  << " points of damage!" << std::endl;
+    }
+}

@@ -13,7 +13,7 @@
 #include "Point.hpp"
 #include "Point.hpp"
 
-static Fixed area(Point const a, Point const b, Point const c)
+static Fixed area(Point const a, Point const b, Point const c) //triangle area formula 2D coordinates
 {
     Fixed are = (a.getX() * (b.getY() - c.getY()) +
                  b.getX() * (c.getY() - a.getY()) +
