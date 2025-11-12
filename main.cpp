@@ -1,21 +1,30 @@
-#include <iostream> 
-using namespace std; 
-
 #include <iostream>
-class FixedArray {
-private:
-    int arr[5];
-public:
-    FixedArray() { for(int i=0;i<5;i++) arr[i]=i; }
+class ali 
+{
+    private:
+        int a;
+        int b;
+    public:
+        ali(int k,int l) : a(k), b(l)
+        {
 
-    // overload dyal []
-    int& operator[](int index) {
-        return arr[index];
-    }
+        }
+        ali operator +(ali &l)
+        {
+            ali tmp(0,0);
+            tmp.a = a + l.a;
+            tmp.b = b + l.b;
+            return(tmp);
+        }
+        int get()
+        {
+            return(a);
+        }
 };
+int main ()
+{
+    ali obj1(1,3), obj2(3,5), resulth(0,0);
+    resulth = obj1 + obj2;
+    std::cout << resulth.get() <<std::endl; 
 
-int main() {
-    FixedArray f;
-    f[2] = 10;  // katbdel value f index 2
-    std::cout << f[2] << std::endl; // 10
 }

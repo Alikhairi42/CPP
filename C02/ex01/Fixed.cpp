@@ -13,6 +13,7 @@
 #include "Fixed.hpp"
 
 const int Fixed::_fractionalBits = 8;
+
 int Fixed::getRawBits() const
 {
     std::cout << "getRawBits member function called" << std::endl;
@@ -32,7 +33,8 @@ Fixed::Fixed(const float num)
 Fixed::Fixed(const Fixed &other)
 {
     std::cout << "Copy constructor called" << std::endl;
-    _fixedPointValue = other._fixedPointValue;
+    if(this != &other)
+        _fixedPointValue = other._fixedPointValue;
 }
 Fixed &Fixed::operator=(const Fixed &other) 
 {
