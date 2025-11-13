@@ -13,6 +13,7 @@
 #include "Fixed.hpp"
 
 const int Fixed::_fractionalBits = 8;
+
 int Fixed::getRawBits() const
 {
     std::cout << "getRawBits member function called" << std::endl;

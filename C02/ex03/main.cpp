@@ -15,10 +15,10 @@
 
 int main( void ) 
 {
-    Point a(0,0);
-    Point b(0,5);
-    Point c(5,0);
-    Point P(0, 0);
+    Point a(1.0f,1.0f);
+    Point b(2.0f,3.0f);
+    Point c(3.3f,1.3f);
+    Point P(2.0f,2.0f);
     if(bsp(a,b,c,P))
         return(std::cout<< "true" <<std::endl,0);
     else

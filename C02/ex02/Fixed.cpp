@@ -28,8 +28,9 @@ Fixed::Fixed(const Fixed &other)
 }
 Fixed &Fixed::operator=(const Fixed &other) 
 {
+    if(this != &other)
       _fixedPointvalue = other._fixedPointvalue;
-      return *this;
+    return *this;
 }
 Fixed::Fixed()
 {
