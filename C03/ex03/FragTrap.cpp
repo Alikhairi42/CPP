@@ -28,7 +28,7 @@ FragTrap &FragTrap::operator=(const FragTrap &other)
     std::cout << "FragTrap : Copy assignment operator called" << std::endl;
     if(this != &other)
     {
-        name = other.name;
+        Name = other.Name;
         Hit_points = other.Hit_points;
         Energy_points = other.Energy_points;
         Attack_damage = other.Attack_damage;
@@ -36,20 +36,20 @@ FragTrap &FragTrap::operator=(const FragTrap &other)
     return (*this);
 }
 
-FragTrap::FragTrap(std::string name_) : ClapTrap(name_)
+FragTrap::FragTrap(std::string name) : ClapTrap(name)
 {
     Hit_points = 100;
     Energy_points = 100;
     Attack_damage = 30;
-     std::cout<< "FragTrap " << name << " constructed!"<< std::endl;
+     std::cout<< "FragTrap " << Name << " constructed!"<< std::endl;
 }
 
 void FragTrap::highFivesGuys(void)
 {
-    std::cout << "FragTrap "<< name << " requests a positive high five!" << std::endl;
+    std::cout << "FragTrap "<< Name << " requests a positive high five!" << std::endl;
 }
 
 FragTrap::~FragTrap() 
 {
-    std::cout<< "FragTrap " << name << " destroyed!"<< std::endl;
+    std::cout<< "FragTrap " << Name << " destroyed!"<< std::endl;
 }    

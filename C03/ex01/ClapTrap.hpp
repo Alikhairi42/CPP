@@ -18,7 +18,7 @@
 class ClapTrap
 {
     protected:
-        std::string name;
+        std::string Name;
         int Hit_points;
         int Energy_points;
         int Attack_damage;

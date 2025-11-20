@@ -29,8 +29,8 @@ DiamondTrap &DiamondTrap::operator=(const DiamondTrap &other)
     std::cout << "DiamondTrap : Copy assignment operator called" << std::endl;
     if(this != &other)
     {
-        DiamondTrap::name = other.DiamondTrap::name;
-        ClapTrap::name = other.ClapTrap::name;
+        name = other.name;
+        Name = other.Name;
         Hit_points = other.Hit_points;
         Energy_points = other.Energy_points;
         Attack_damage = other.Attack_damage;
