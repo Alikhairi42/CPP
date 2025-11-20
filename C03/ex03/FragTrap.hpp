@@ -18,8 +18,8 @@ class FragTrap : virtual public ClapTrap
 {
     public :
         FragTrap();
-        FragTrap(FragTrap &ohter);
-        FragTrap &operator=(FragTrap &other);
+        FragTrap(const FragTrap &ohter);
+        FragTrap &operator=(const FragTrap &other);
         FragTrap(std::string name);
         ~FragTrap();
         void highFivesGuys(void);

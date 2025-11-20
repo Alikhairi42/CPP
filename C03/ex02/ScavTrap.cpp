@@ -17,7 +17,7 @@ ScavTrap::ScavTrap()
     std::cout << "ScavTrap : Default constructor called" << std::endl;
 }
 
-ScavTrap::ScavTrap(ScavTrap &other) : ClapTrap(other)
+ScavTrap::ScavTrap(const ScavTrap &other) : ClapTrap(other)
 {
     std::cout << "ScavTrap : Copy constructor called" << std::endl;
     *this = other;
@@ -28,15 +28,15 @@ ScavTrap::ScavTrap(std::string name) : ClapTrap(name)
     Hit_points = 100;
     Energy_points = 50;
     Attack_damage = 20;
-     std::cout<< "ScavTrap " << Name << " constructed!"<< std::endl;
+     std::cout<< "ScavTrap " << name << " constructed!"<< std::endl;
 }
 
-ScavTrap &ScavTrap::operator=(ScavTrap &other)
+ScavTrap &ScavTrap::operator=(const ScavTrap &other)
 {
     std::cout << "ScavTrap : Copy assignment operator called" << std::endl;
     if(this != &other)
     {
-        Name = other.Name;
+        name = other.name;
         Hit_points = other.Hit_points;
         Energy_points = other.Energy_points;
         Attack_damage = other.Attack_damage;
@@ -46,10 +46,10 @@ ScavTrap &ScavTrap::operator=(ScavTrap &other)
 
 void ScavTrap::guardGate()
 {
-    std::cout << "ScavTrap " << Name << " is now in Gate keeper mode!" << std::endl;
+    std::cout << "ScavTrap " << name << " is now in Gate keeper mode!" << std::endl;
 }
 
 ScavTrap::~ScavTrap() 
 {
-    std::cout<< "ScavTrap " << Name << " destroyed!"<< std::endl;
+    std::cout<< "ScavTrap " << name << " destroyed!"<< std::endl;
 }

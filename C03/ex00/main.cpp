@@ -15,12 +15,11 @@
 int main()
 {
     ClapTrap ali("Ali");
-
-    ali.attack("Simo");
-    ali.setAttackDamage(5);
-    ali.attack("Simo");
-    ali.takeDamage(3); 
-    ali.beRepaired(4);
-    ali.attack("Simo");
+    ClapTrap ali_1(ali);
+    ali_1.attack("Simo");
+    ali_1.attack("Simo");
+    ali_1.takeDamage(9); 
+    ali_1.beRepaired(10);
+    ali_1.attack("Simo");
     return 0;
 }

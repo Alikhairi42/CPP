@@ -23,10 +23,10 @@ ClapTrap::ClapTrap(const ClapTrap &other)
     *this =other;
 }
 
-ClapTrap::ClapTrap(std::string Name_) : Name(Name_), Hit_points(10) 
+ClapTrap::ClapTrap(std::string name_) : name(name_), Hit_points(10) 
             ,Energy_points(10) ,Attack_damage(0) 
 {
-    std::cout<< "ClapTrap " << Name << " constructed!"<< std::endl;
+    std::cout<< "ClapTrap " << name << " constructed!"<< std::endl;
 }
 
 ClapTrap &ClapTrap::operator=(const ClapTrap &other)
@@ -34,7 +34,7 @@ ClapTrap &ClapTrap::operator=(const ClapTrap &other)
     std::cout << "ClapTrap : Copy assignment operator called" << std::endl;
     if(this != &other)
     {
-        Name = other.Name;
+        name = other.name;
         Hit_points = other.Hit_points;
         Energy_points = other.Energy_points;
         Attack_damage = other.Attack_damage;
@@ -46,14 +46,14 @@ void ClapTrap::attack(const std::string &target)
 {
     if (Hit_points <= 0 || Energy_points <= 0)
     {
-        std::cout << "ClapTrap " << Name 
+        std::cout << "ClapTrap " << name 
         << " cannot attack because it's out of energy or dead!" 
         << std::endl;
     }
     else
     {
         Energy_points--;
-        std::cout << "ClapTrap " << Name << " attacks " << target 
+        std::cout << "ClapTrap " << name << " attacks " << target 
         << ", causing " << Attack_damage << " points of damage!" 
         << std::endl;
     }
@@ -68,7 +68,7 @@ void ClapTrap::takeDamage(unsigned int amount)
         else
         Hit_points -= amount;
         
-        std::cout << "ClapTrap " << Name << " takes " 
+        std::cout << "ClapTrap " << name << " takes " 
         << amount << " points of damage!" << std::endl;
     }
 }
@@ -79,18 +79,13 @@ void ClapTrap::beRepaired(unsigned int amount)
     {
         Energy_points--;
         Hit_points += amount;
-        std::cout << "ClapTrap " << Name 
+        std::cout << "ClapTrap " << name 
         << " repairs itself, recovering " 
         << amount << " hit points!" << std::endl;
     }
 }
 
-void ClapTrap::setAttackDamage(unsigned int attack)
-{
-    Attack_damage = attack;
-}
-
 ClapTrap::~ClapTrap() 
 {
-    std::cout<< "ClapTrap " << Name << " destroyed!"<< std::endl;
+    std::cout<< "ClapTrap " << name << " destroyed!"<< std::endl;
 }

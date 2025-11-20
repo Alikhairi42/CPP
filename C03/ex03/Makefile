@@ -1,6 +1,6 @@
 NAME = DiamondTrap
-CC = g++
-CFLAGS = -Wall -Wextra -Werror -Wshadow -Wno-shadow -std=c++98
+CC = c++
+CFLAGS = -Wall -Wextra -Werror -std=c++98 
 SRCS = main.cpp ClapTrap.cpp ScavTrap.cpp FragTrap.cpp DiamondTrap.cpp
 OBJS = $(SRCS:.cpp=.o)
 

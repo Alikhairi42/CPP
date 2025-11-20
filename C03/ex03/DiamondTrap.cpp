@@ -17,20 +17,20 @@ DiamondTrap::DiamondTrap()
     std::cout << "DiamondTrap : Default constructor called" << std::endl;
 }
 
-DiamondTrap::DiamondTrap(DiamondTrap &other)
+DiamondTrap::DiamondTrap(const DiamondTrap &other)
     : ClapTrap(other), FragTrap(other), ScavTrap(other)
 {
     std::cout << "DiamondTrap : Copy constructor called" << std::endl;
     *this = other;
 }
 
-DiamondTrap &DiamondTrap::operator=(DiamondTrap &other)
+DiamondTrap &DiamondTrap::operator=(const DiamondTrap &other)
 {
     std::cout << "DiamondTrap : Copy assignment operator called" << std::endl;
     if(this != &other)
     {
-        name = other.name;
-        Name = other.Name;
+        DiamondTrap::name = other.DiamondTrap::name;
+        ClapTrap::name = other.ClapTrap::name;
         Hit_points = other.Hit_points;
         Energy_points = other.Energy_points;
         Attack_damage = other.Attack_damage;
@@ -54,5 +54,5 @@ void DiamondTrap::whoAmI()
 
 DiamondTrap::~DiamondTrap()
 {
-    std::cout<< "ClapTrap " << name << " destroyed!"<< std::endl;
+    std::cout<< "DiamondTrap " << name << " destroyed!"<< std::endl;
 }

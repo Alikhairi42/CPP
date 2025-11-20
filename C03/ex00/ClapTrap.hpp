@@ -18,7 +18,7 @@
 class ClapTrap
 {
     private:
-        std::string Name;
+        std::string name;
         int Hit_points;
         int Energy_points;
         int Attack_damage;
@@ -31,6 +31,5 @@ class ClapTrap
         void attack(const std::string& target);
         void takeDamage(unsigned int amount);
         void beRepaired(unsigned int amount);
-        void setAttackDamage(unsigned int attack);
 };
 #endif

@@ -14,7 +14,7 @@
 
 int main()
 {
-    ScavTrap st("Guardian");
+    ScavTrap st("ali");
     st.attack("simo");
     st.guardGate();
     return 0;

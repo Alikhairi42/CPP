@@ -19,8 +19,8 @@ class ScavTrap : virtual public ClapTrap
 {
     public:
         ScavTrap();
-        ScavTrap(ScavTrap &other);
-        ScavTrap &operator=(ScavTrap &other);
+        ScavTrap(const ScavTrap &other);
+        ScavTrap &operator=(const ScavTrap &other);
         ScavTrap(std::string name);
         ~ScavTrap();
         void guardGate();
