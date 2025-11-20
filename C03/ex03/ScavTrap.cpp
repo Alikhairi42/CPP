@@ -12,6 +12,30 @@
 
 #include "ScavTrap.hpp"
 
+ScavTrap::ScavTrap()
+{
+    std::cout << "ScavTrap : Default constructor called" << std::endl;
+}
+
+ScavTrap::ScavTrap(ScavTrap &other) : ClapTrap(other)
+{
+    std::cout << "ScavTrap : Copy constructor called" << std::endl;
+    *this = other;
+}
+
+ScavTrap &ScavTrap::operator=(ScavTrap &other)
+{
+    std::cout << "ScavTrap : Copy assignment operator called" << std::endl;
+    if(this != &other)
+    {
+        Name = other.Name;
+        Hit_points = other.Hit_points;
+        Energy_points = other.Energy_points;
+        Attack_damage = other.Attack_damage;
+    }
+    return (*this);
+}
+
 ScavTrap::ScavTrap(std::string name) : ClapTrap(name)
 {
     Hit_points = 100;
@@ -20,12 +44,12 @@ ScavTrap::ScavTrap(std::string name) : ClapTrap(name)
      std::cout<< "ScavTrap " << Name << " constructed!"<< std::endl;
 }
 
-ScavTrap::~ScavTrap() 
-{
-    std::cout<< "ScavTrap " << Name << " destroyed!"<< std::endl;
-}
-
 void ScavTrap::guardGate()
 {
     std::cout << "ScavTrap " << Name << " is now in Gate keeper mode!" << std::endl;
+}
+
+ScavTrap::~ScavTrap() 
+{
+    std::cout<< "ScavTrap " << Name << " destroyed!"<< std::endl;
 }

@@ -17,6 +17,9 @@
 class FragTrap : public ClapTrap 
 {
     public :
+        FragTrap();
+        FragTrap(FragTrap &ohter);
+        FragTrap &operator=(FragTrap &other);
         FragTrap(std::string name);
         ~FragTrap();
         void highFivesGuys(void);

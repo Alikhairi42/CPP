@@ -20,6 +20,9 @@ class DiamondTrap : public FragTrap , public ScavTrap
     private :
         std::string name;
     public :
+        DiamondTrap();
+        DiamondTrap(DiamondTrap &other);
+        DiamondTrap &operator=(DiamondTrap &other);
         DiamondTrap(std::string name_);
         ~DiamondTrap();
         void whoAmI();

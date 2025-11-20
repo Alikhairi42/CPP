@@ -12,6 +12,17 @@
 
 #include "FragTrap.hpp"
 
+FragTrap::FragTrap() 
+{
+    std::cout << "FragTrap : Default constructor called" << std::endl;
+}
+
+FragTrap::FragTrap(FragTrap &other) : ClapTrap(other)
+{
+    std::cout << "FragTrap : Copy constructor called" << std::endl;
+    *this = other;
+}
+
 FragTrap::FragTrap(std::string name) : ClapTrap(name)
 {
     Hit_points = 100;
@@ -20,12 +31,25 @@ FragTrap::FragTrap(std::string name) : ClapTrap(name)
      std::cout<< "FragTrap " << Name << " constructed!"<< std::endl;
 }
 
-FragTrap::~FragTrap() 
+FragTrap &FragTrap::operator=(FragTrap &other)
 {
-    std::cout<< "FragTrap " << Name << " destroyed!"<< std::endl;
+    std::cout << "FragTrap : Copy assignment operator called" << std::endl;
+    if(this != &other)
+    {
+        Name = other.Name;
+        Hit_points = other.Hit_points;
+        Energy_points = other.Energy_points;
+        Attack_damage = other.Attack_damage;
+    }
+    return (*this);
 }
 
 void FragTrap::highFivesGuys(void)
 {
     std::cout << "FragTrap "<< Name << " requests a positive high five!" << std::endl;
+}
+
+FragTrap::~FragTrap() 
+{
+    std::cout<< "FragTrap " << Name << " destroyed!"<< std::endl;
 }

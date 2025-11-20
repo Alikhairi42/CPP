@@ -12,11 +12,32 @@
 
 #include "DiamondTrap.hpp"
 
-void DiamondTrap::whoAmI()
+DiamondTrap::DiamondTrap()
 {
-    std::cout << "DiamondTrap name: " << this->name
-              << ", ClapTrap name: " << ClapTrap::get_name() << std::endl;
+    std::cout << "DiamondTrap : Default constructor called" << std::endl;
 }
+
+DiamondTrap::DiamondTrap(DiamondTrap &other)
+    : ClapTrap(other), FragTrap(other), ScavTrap(other)
+{
+    std::cout << "DiamondTrap : Copy constructor called" << std::endl;
+    *this = other;
+}
+
+DiamondTrap &DiamondTrap::operator=(DiamondTrap &other)
+{
+    std::cout << "DiamondTrap : Copy assignment operator called" << std::endl;
+    if(this != &other)
+    {
+        name = other.name;
+        Name = other.Name;
+        Hit_points = other.Hit_points;
+        Energy_points = other.Energy_points;
+        Attack_damage = other.Attack_damage;
+    }
+    return(*this);
+}
+
 DiamondTrap::DiamondTrap(std::string name_)
 : ClapTrap(name_ + "_clap_name"), FragTrap(name_), ScavTrap(name_), name(name_)
 {
@@ -25,4 +46,13 @@ DiamondTrap::DiamondTrap(std::string name_)
     ClapTrap::Attack_damage = FragTrap::Attack_damage;
 }
 
-DiamondTrap::~DiamondTrap(){}
+void DiamondTrap::whoAmI()
+{
+    std::cout << "DiamondTrap name: " << this->name
+              << ", ClapTrap name: " << ClapTrap::get_name() << std::endl;
+}
+
+DiamondTrap::~DiamondTrap()
+{
+    std::cout<< "ClapTrap " << name << " destroyed!"<< std::endl;
+}
