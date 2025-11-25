@@ -6,17 +6,15 @@
 /*   By: a-khairi <a-khairi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/25 15:41:55 by a-khairi          #+#    #+#             */
-/*   Updated: 2025/11/25 15:46:20 by a-khairi         ###   ########.fr       */
+/*   Updated: 2025/11/25 17:13:44 by a-khairi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "AMateria.hpp"
-#include "Character.hpp"
 #include "MateriaSource.hpp"
 #include "Ice.hpp"
 #include "Cure.hpp"
-#include "IMateraiSource.hpp"
-#include <iostream>
+#include "Character.hpp"
+#include "IMateriaSource.hpp"
 
 int main()
 {

@@ -6,7 +6,7 @@
 /*   By: a-khairi <a-khairi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/24 17:25:05 by a-khairi          #+#    #+#             */
-/*   Updated: 2025/11/24 17:31:59 by a-khairi         ###   ########.fr       */
+/*   Updated: 2025/11/25 16:01:38 by a-khairi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ class Cure : public AMateria
         Cure(const Cure &other);
         ~Cure();
         Cure &operator=(const Cure &other);
-        AMateria* Cure::clone() const;
+        AMateria* clone() const;
         void use(ICharacter& target);
 };
 
