@@ -6,10 +6,11 @@
 /*   By: a-khairi <a-khairi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/24 16:50:06 by a-khairi          #+#    #+#             */
-/*   Updated: 2025/11/25 17:15:57 by a-khairi         ###   ########.fr       */
+/*   Updated: 2025/11/26 15:07:26 by a-khairi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include <iostream>
 #include "AMateria.hpp"
 
 AMateria::AMateria() : type("")

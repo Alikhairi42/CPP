@@ -6,14 +6,16 @@
 /*   By: a-khairi <a-khairi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/25 14:56:53 by a-khairi          #+#    #+#             */
-/*   Updated: 2025/11/25 16:49:25 by a-khairi         ###   ########.fr       */
+/*   Updated: 2025/11/26 15:07:27 by a-khairi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef IMATERIASOURCE_HPP
 #define IMATERIASOURCE_HPP
 
-#include "AMateria.hpp"
+#include <string>
+
+class AMateria;
 
 class IMateriaSource
 {

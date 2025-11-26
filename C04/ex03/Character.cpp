@@ -6,16 +6,12 @@
 /*   By: a-khairi <a-khairi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/24 17:01:58 by a-khairi          #+#    #+#             */
-/*   Updated: 2025/11/25 17:17:21 by a-khairi         ###   ########.fr       */
+/*   Updated: 2025/11/26 15:07:33 by a-khairi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include <iostream>
 #include "Character.hpp"
-
-// Character::Character()
-// {
-//     std::cout << "Character default constructor" << std::endl;
-// }
 
 Character::Character(std::string const &name) : name(name)
 {
@@ -33,22 +29,23 @@ Character::Character(const Character &other)
 Character &Character::operator=(const Character &other)
 {
     std::cout << "Character assignment operator" << std::endl;
-    if(this != &other)
+    if (this != &other)
     {
+        name = other.name;
         for(int i = 0; i < 4; i++)
         {
-            if(other. inventory[i])
+            if (other.inventory[i])
                 inventory[i] = other.inventory[i]->clone();
             else
-                 inventory[i] = NULL;
-            
+                inventory[i] = NULL;
         }
     }
+    return *this;                    
 }
 
 std::string const &Character::getName() const
 {
-    return(name);
+    return name;
 }
 
 void Character::equip(AMateria* m)
@@ -61,10 +58,11 @@ void Character::equip(AMateria* m)
         if (inventory[i] == NULL)
         {
             inventory[i] = m;
-            break;           
+            break;
         }
     }
 }
+
 void Character::unequip(int idx)
 {
     if (idx < 0 || idx >= 4)
@@ -78,7 +76,7 @@ void Character::use(int idx, ICharacter& target)
         return;
 
     if (inventory[idx])
-        inventory[idx]->use(target);///
+        inventory[idx]->use(target);
 }
 
 Character::~Character()

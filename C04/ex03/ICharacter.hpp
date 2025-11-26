@@ -6,14 +6,14 @@
 /*   By: a-khairi <a-khairi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/24 16:57:25 by a-khairi          #+#    #+#             */
-/*   Updated: 2025/11/25 16:49:03 by a-khairi         ###   ########.fr       */
+/*   Updated: 2025/11/26 15:07:26 by a-khairi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef ICHARACTER_HPP
 #define ICHARACTER_HPP
 
-#include "AMateria.hpp"
+#include <string>
 
 class AMateria;
 
