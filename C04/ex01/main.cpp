@@ -10,26 +10,19 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "animal.hpp"
+#include "Animal.hpp"
+#include "Dog.hpp"
+#include "Cat.hpp"
 #include "Brain.hpp"
-
 int main()
 {
-    const int size = 4;
-    Animal* animals[size];
-
-    for (int i = 0; i < size / 2; i++)
-        animals[i] = new Dog();
-
-    for (int i = size / 2; i < size; i++)
-        animals[i] = new Cat();
-
-    std::cout << "=== Sounds ===" << std::endl;
-    for (int i = 0; i < size; i++)
-        animals[i]->makeSound();
-    std::cout << "=== Deleting Animals ===" << std::endl;
-    for (int i = 0; i < size; i++)
-        delete animals[i];
-
+    const Animal* j = new Dog();
+    const Animal* i = new Cat();
+    j->makeSound();
+    i->makeSound(); 
+    std::cout << j->getType() << " " << std::endl;
+    std::cout << i->getType() << " " << std::endl;
+    delete j;//should not create a leak
+    delete i;
     return 0;
 }

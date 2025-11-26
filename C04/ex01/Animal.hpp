@@ -15,36 +15,18 @@
 
 #include <iostream>
 #include <string>
-#include "Brain.hpp"
+
 class Animal 
 {
     protected :
         std::string type;
     public :
         Animal();
-        ~Animal();
         Animal(const Animal &other);
+        Animal &operator=(const Animal &other);
+        virtual ~Animal();
         virtual void makeSound() const;
         virtual std::string getType() const;
 };
-class Brain;
-class Cat : public Animal 
-{
-    private:
-        Brain *brain;
-    public:
-        Cat();
-        ~Cat();
-        void makeSound() const;
-};
-class Dog :public Animal 
-{
-    private:
-        Brain *brain;
-    public :
-        Dog();
-        ~Dog();
-        void makeSound() const;
-        Dog(const Dog &othre);
-};
+
 #endif
