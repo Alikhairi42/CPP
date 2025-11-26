@@ -11,9 +11,11 @@
 /* ************************************************************************** */
 
 #include "Animal.hpp"
+#include "WrongDog.hpp"
 #include "Dog.hpp"
 #include "Cat.hpp"
 #include "Brain.hpp"
+
 int main()
 {
     const Animal* j = new Dog();

@@ -1,42 +1,32 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   animal.hpp                                         :+:      :+:    :+:   */
+/*   WrongAnimal.hpp                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: a-khairi <a-khairi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/10/26 23:30:34 by a-khairi          #+#    #+#             */
-/*   Updated: 2025/10/26 23:30:34 by a-khairi         ###   ########.fr       */
+/*   Created: 2025/10/27 00:44:45 by a-khairi          #+#    #+#             */
+/*   Updated: 2025/10/27 00:44:45 by a-khairi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef ANIMAL_HPP
-#define ANIMAL_HPP
+#ifndef WRONGANIMAL_HPP
+#define WRONGANIMAL_HPP
 
 #include <iostream>
 #include <string>
-class Animal 
+
+class WrongAnimal 
 {
     protected :
         std::string type;
     public :
-        Animal();
-         virtual ~Animal();
-        virtual void makeSound() const = 0; 
-        virtual std::string getType() const;
-};
-class Cat : public Animal 
-{
-    public:
-        Cat();
-        ~Cat();
+        WrongAnimal();
+        WrongAnimal(const WrongAnimal &other);
+        WrongAnimal &operator=(const WrongAnimal &other);
+        ~WrongAnimal();
         void makeSound() const;
+        std::string getType() const;
 };
-class Dog :public Animal 
-{
-    public :
-        Dog();
-        ~Dog();
-        void makeSound() const;
-};
+
 #endif

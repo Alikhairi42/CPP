@@ -10,15 +10,16 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "animal.hpp"
-#include "WrongAnimal.hpp"
+#include "Animal.hpp"
+#include "WrongDog.hpp"
+#include "Dog.hpp"
+#include "Cat.hpp"
+#include "Brain.hpp"
 
 int main()
 {
     Cat kitty;
     Dog doggy;
-
-    Animal ali;
     Animal* animals[2];
     animals[0] = &kitty;
     animals[1] = &doggy;

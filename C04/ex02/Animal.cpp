@@ -10,49 +10,40 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "animal.hpp"
-//----------------------------------------//
+#include "Animal.hpp"
+
 Animal::Animal() : type("animal")
 {
     std::cout << "Animal constructor called\n";
 }
+
+Animal::Animal(const Animal &other) 
+{
+    std::cout << "Animal copy constructor called\n";
+    type = other.type;
+}
+
+Animal &Animal::operator=(const Animal &other) 
+{
+    std::cout << "Animal assignment operator called\n";
+    if(this != &other)
+    {
+        type = other.type;
+    }
+    return(*this);
+}
+
 Animal::~Animal()
 {
     std::cout << "Animal destructor called\n";
 }
+
 std::string Animal::getType() const
 {
     return(type);
 }
+
 void Animal::makeSound() const
 {
     std::cout << "Animal\n";
-}
-//--------------------------------------//
-Cat::Cat() 
-{
-    type = "Cat";
-    std::cout << "Cat constructor called\n";
-}
-Cat::~Cat()
-{
-    std::cout << "Cat destructor called\n";
-}
-void Cat::makeSound() const 
-{
-    std::cout << "Meow\n";
-}
-//-------------------------------------//
-Dog::Dog()
-{
-    type = "Dog";
-    std::cout << "Dog constructor called\n";
-}
-Dog::~Dog()
-{
-    std::cout << "Dog destructor called\n";
-}
-void Dog::makeSound() const
-{
-    std::cout << "Woof\n";
 }
