@@ -10,8 +10,12 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "animal.hpp"
+#include "Animal.hpp"
 #include "WrongAnimal.hpp"
+#include "Dog.hpp"
+#include "Cat.hpp"
+#include "WrongDog.hpp"
+#include "WrongCat.hpp"
 
 int main()
 {
@@ -23,5 +27,8 @@ int main()
     i->makeSound();
     j->makeSound();
     meta->makeSound();
+    delete meta;
+    delete j;
+    delete i;
     return 0;
 }

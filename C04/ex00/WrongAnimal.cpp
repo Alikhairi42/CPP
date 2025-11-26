@@ -16,43 +16,35 @@ WrongAnimal::WrongAnimal() : type("WrongAnimal")
 {
     std::cout << "WrongAnimal constructor called\n";
 }
+
+WrongAnimal::WrongAnimal(const WrongAnimal &other) 
+{
+    std::cout << "WrongAnimal copy constructor called\n";
+    type = other.type;
+}
+
+WrongAnimal &WrongAnimal::operator=(const WrongAnimal &other) 
+{
+    std::cout << "WrongAnimal assignment operator called\n";
+    if(this != &other)
+    {
+        type = other.type;
+    }
+    return(*this);
+}
+
 WrongAnimal::~WrongAnimal()
 {
     std::cout << "WrongAnimal destructor called\n";
 }
+
 std::string WrongAnimal::getType() const
 {
     return(type);
 }
+
 void WrongAnimal::makeSound() const
 {
-    std::cout << "Animal\n";
+    std::cout << "WrongAnimal\n";
 }
-//--------------------------------------//
-WrongCat::WrongCat() 
-{
-    type = "WrongCat";
-    std::cout << "WrongCat constructor called\n";
-}
-WrongCat::~WrongCat()
-{
-    std::cout << "WrongCat destructor called\n";
-}
-void WrongCat::makeSound() const 
-{
-    std::cout << "Meow\n";
-}
-//-------------------------------------//
-WrongDog::WrongDog()
-{
-    type = "WrongDog";
-    std::cout << "WrongDog constructor called\n";
-}
-WrongDog::~WrongDog()
-{
-    std::cout << "WrongDog destructor called\n";
-}
-void WrongDog::makeSound() const
-{
-    std::cout << "Woof\n";
-}
+

@@ -10,33 +10,23 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef ANIMAL_HPP
-#define ANIMAL_HPP
+#ifndef WRONGANIMAL_HPP
+#define WRONGANIMAL_HPP
+
 #include <iostream>
 #include <string>
+
 class WrongAnimal 
 {
     protected :
         std::string type;
     public :
         WrongAnimal();
+        WrongAnimal(const WrongAnimal &other);
+        WrongAnimal &operator=(const WrongAnimal &other);
         ~WrongAnimal();
         void makeSound() const;
         std::string getType() const;
-};
-class WrongCat : public WrongAnimal 
-{
-    public:
-    WrongCat();
-    ~WrongCat();
-    void makeSound() const;
-};
-class WrongDog :public WrongAnimal 
-{
-    public :
-        WrongDog();
-        ~WrongDog();
-        void makeSound() const;
 };
 
 #endif

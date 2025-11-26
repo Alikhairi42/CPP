@@ -15,28 +15,18 @@
 
 #include <iostream>
 #include <string>
+
 class Animal 
 {
     protected :
         std::string type;
     public :
         Animal();
-        ~Animal();
+        Animal(const Animal &other);
+        Animal &operator=(const Animal &other);
+        virtual ~Animal();
         virtual void makeSound() const;
         virtual std::string getType() const;
 };
-class Cat : public Animal 
-{
-    public:
-        Cat();
-        ~Cat();
-        void makeSound() const;
-};
-class Dog :public Animal 
-{
-    public :
-        Dog();
-        ~Dog();
-        void makeSound() const;
-};
+
 #endif

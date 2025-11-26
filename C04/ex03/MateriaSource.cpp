@@ -6,7 +6,7 @@
 /*   By: a-khairi <a-khairi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/26 15:06:55 by a-khairi          #+#    #+#             */
-/*   Updated: 2025/11/26 15:19:46 by a-khairi         ###   ########.fr       */
+/*   Updated: 2025/11/26 15:35:11 by a-khairi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,12 +15,14 @@
 
 MateriaSource::MateriaSource()
 {
+    std::cout << "MateriaSource default constructor" << std::endl;
     for (int i = 0; i < 4; i++)
         materia[i] = NULL;
 }
 
 MateriaSource::MateriaSource(const MateriaSource &other)
 {
+    std::cout << "AMateria copy constructor" << std::endl;
     for (int i = 0; i < 4; i++)
     {
         if (other.materia[i])
@@ -32,6 +34,7 @@ MateriaSource::MateriaSource(const MateriaSource &other)
 
 MateriaSource &MateriaSource::operator=(const MateriaSource &other)
 {
+    std::cout << "MateriaSource assignment operator" << std::endl;
     if (this != &other)
     {
         for (int i = 0; i < 4; i++)
@@ -50,6 +53,7 @@ MateriaSource &MateriaSource::operator=(const MateriaSource &other)
 
 MateriaSource::~MateriaSource()
 {
+    std::cout << "MateriaSource destructor" << std::endl;
     for (int i = 0; i < 4; i++)
     {
         if (materia[i])
