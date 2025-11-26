@@ -6,7 +6,7 @@
 /*   By: a-khairi <a-khairi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/25 15:41:55 by a-khairi          #+#    #+#             */
-/*   Updated: 2025/11/25 22:01:55 by a-khairi         ###   ########.fr       */
+/*   Updated: 2025/11/26 21:12:29 by a-khairi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,11 +24,12 @@ int main()
         src->learnMateria(new Cure());
         
         ICharacter* me = new Character("me");
-        AMateria* tmp;
-        tmp = src->createMateria("ice");
-        me->equip(tmp);
-        tmp = src->createMateria("cure");
-        me->equip(tmp);
+        AMateria* tmp1;
+        tmp1 = src->createMateria("ice");
+        me->equip(tmp1);
+        AMateria* tmp2;
+        tmp2 = src->createMateria("cure");
+        me->equip(tmp2);
         ICharacter* bob = new Character("bob");
         
         me->use(0, *bob);
@@ -37,6 +38,8 @@ int main()
         delete bob;
         delete me;
         delete src;
+        delete tmp1;
+        delete tmp2;
         
         return(0);
 }
