@@ -6,7 +6,7 @@
 /*   By: a-khairi <a-khairi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/26 15:07:06 by a-khairi          #+#    #+#             */
-/*   Updated: 2025/11/26 15:13:45 by a-khairi         ###   ########.fr       */
+/*   Updated: 2025/11/27 16:59:58 by a-khairi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,8 +25,12 @@ Cure::Cure(const Cure &other) : AMateria("cure")
 
 Cure &Cure::operator=(const Cure &other)
 {
-    (void)&other;
-    return (*this);
+    std::cout << "Cure assignment operator" << std::endl;
+    if (this != &other)
+    {
+        this->type = other.type;
+    }
+    return *this;
 }
 
 Cure::~Cure() 

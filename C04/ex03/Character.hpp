@@ -6,7 +6,7 @@
 /*   By: a-khairi <a-khairi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/24 17:02:20 by a-khairi          #+#    #+#             */
-/*   Updated: 2025/11/25 14:54:42 by a-khairi         ###   ########.fr       */
+/*   Updated: 2025/11/27 18:43:55 by a-khairi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,8 +20,10 @@ class Character : public ICharacter
 private:
     std::string name;
     AMateria* inventory[4];
-
+    AMateria *gr[1000];
+    int i;
 public:
+    Character();
     Character(std::string const & name);
     Character(const Character &other);
     Character &operator=(const Character &other);

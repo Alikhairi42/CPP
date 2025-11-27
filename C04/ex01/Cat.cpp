@@ -6,7 +6,7 @@
 /*   By: a-khairi <a-khairi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/26 15:56:53 by a-khairi          #+#    #+#             */
-/*   Updated: 2025/11/26 18:13:30 by a-khairi         ###   ########.fr       */
+/*   Updated: 2025/11/27 18:47:16 by a-khairi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,6 @@ Cat::Cat(const Cat &other) : Animal(other)
 {
     std::cout << "Cat copy constructor called\n";
     brain = new Brain(*other.brain);
-    type = other.type;
 }
 
 Cat &Cat::operator=(const Cat &other) 

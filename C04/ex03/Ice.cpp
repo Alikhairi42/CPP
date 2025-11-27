@@ -6,7 +6,7 @@
 /*   By: a-khairi <a-khairi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/25 16:07:26 by a-khairi          #+#    #+#             */
-/*   Updated: 2025/11/25 17:19:49 by a-khairi         ###   ########.fr       */
+/*   Updated: 2025/11/27 17:20:43 by a-khairi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,8 +26,12 @@ Ice::Ice(const Ice &other) : AMateria("ice")
 
 Ice &Ice::operator=(const Ice &other)
 {
-    (void)&other;
-    return (*this);
+    std::cout << "Ice assignment operator" << std::endl;
+    if (this != &other)
+    {
+        this->type = other.type;
+    }
+    return *this;
 }
 
 Ice::~Ice() 
