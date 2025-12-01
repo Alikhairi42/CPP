@@ -6,7 +6,7 @@ OBJS = $(SRCS:.cpp=.o)
 
 all: $(NAME)
 
-$(NAME): $(OBJS) Cat.hpp Dog.hpp Brain.hpp
+$(NAME): $(OBJS) Cat.hpp Dog.hpp Brain.hpp WrongDog.hpp WrongCat.hpp
 	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
 
 %.o: %.cpp

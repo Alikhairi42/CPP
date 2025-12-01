@@ -11,10 +11,11 @@
 /* ************************************************************************** */
 
 #include "Animal.hpp"
-#include "WrongDog.hpp"
+#include "WrongAnimal.hpp"
 #include "Dog.hpp"
 #include "Cat.hpp"
-#include "Brain.hpp"
+#include "WrongDog.hpp"
+#include "WrongCat.hpp"
 
 int main()
 {

@@ -15,8 +15,6 @@
 Brain::Brain()
 {
     std::cout << "Brain constructor called\n";
-    for (int i = 0; i < 100; ++i)
-        ideas[i] = "";
 }
 
 Brain::~Brain()

@@ -30,7 +30,6 @@ WrongCat &WrongCat::operator=(const WrongCat &other)
     std::cout << "WrongCat assignment operator called\n";
     if(this != &other)
     {
-        delete brain;
         brain = new Brain(*other.brain);
         type = other.type;
     }
