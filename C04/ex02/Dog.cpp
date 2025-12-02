@@ -31,6 +31,7 @@ Dog &Dog::operator=(const Dog &other)
     std::cout << "Dog assignment operator called\n";
     if(this != &other)
     {
+        delete brain;
         brain = new Brain(*other.brain);
         type = other.type;
     }

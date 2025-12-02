@@ -14,7 +14,6 @@
 #include "WrongAnimal.hpp"
 #include "Dog.hpp"
 #include "Cat.hpp"
-#include "WrongDog.hpp"
 #include "WrongCat.hpp"
 
 int main()

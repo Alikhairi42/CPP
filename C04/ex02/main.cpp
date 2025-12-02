@@ -14,7 +14,6 @@
 #include "WrongAnimal.hpp"
 #include "Dog.hpp"
 #include "Cat.hpp"
-#include "WrongDog.hpp"
 #include "WrongCat.hpp"
 
 int main()
@@ -30,6 +29,5 @@ int main()
         std::cout << animals[i]->getType() << " says: ";
         animals[i]->makeSound();
     }
-
     return 0;
 }

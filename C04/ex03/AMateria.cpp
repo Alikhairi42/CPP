@@ -13,7 +13,7 @@
 #include <iostream>
 #include "AMateria.hpp"
 
-AMateria::AMateria() : type("")
+AMateria::AMateria() : type("default")
 {
     std::cout << "AMateria default constructor" << std::endl;
 }
