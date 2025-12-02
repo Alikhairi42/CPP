@@ -15,33 +15,25 @@
 
 MateriaSource::MateriaSource()
 {
-    std::cout << "MateriaSource default constructor" << std::endl;
     for (int i = 0; i < 4; i++)
         materia[i] = NULL;
 }
 
 MateriaSource::MateriaSource(const MateriaSource &other)
 {
-    std::cout << "AMateria copy constructor" << std::endl;
     for (int i = 0; i < 4; i++)
-    {
-        if (other.materia[i])
-            materia[i] = other.materia[i]->clone();
-        else
-            materia[i] = NULL;
-    }
+        materia[i] = NULL;
+    *this = other;
 }
 
 MateriaSource &MateriaSource::operator=(const MateriaSource &other)
 {
-    std::cout << "MateriaSource assignment operator" << std::endl;
     if (this != &other)
     {
         for (int i = 0; i < 4; i++)
         {
-            if (materia[i])
+            if(materia[i])
                 delete materia[i];
-
             if (other.materia[i])
                 materia[i] = other.materia[i]->clone();
             else
@@ -53,7 +45,6 @@ MateriaSource &MateriaSource::operator=(const MateriaSource &other)
 
 MateriaSource::~MateriaSource()
 {
-    std::cout << "MateriaSource destructor" << std::endl;
     for (int i = 0; i < 4; i++)
     {
         if (materia[i])
@@ -63,11 +54,14 @@ MateriaSource::~MateriaSource()
 
 void MateriaSource::learnMateria(AMateria* m)
 {
+    if(!m)
+        return;
     for (int i = 0; i < 4; i++)
     {
-        if (materia[i] == NULL)
+        if (!materia[i])
         {
-            materia[i] = m;
+            materia[i] = m->clone();
+            delete m;
             return;
         }
     }

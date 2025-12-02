@@ -20,7 +20,7 @@ class Character : public ICharacter
 private:
     std::string name;
     AMateria* inventory[4];
-    AMateria *gr[1000];
+    AMateria *gr[10];
     int i;
 public:
     Character();

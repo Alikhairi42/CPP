@@ -15,18 +15,16 @@
 
 AMateria::AMateria() : type("default")
 {
-    std::cout << "AMateria default constructor" << std::endl;
+
 }
 
 AMateria::AMateria(AMateria const &other)
 {
-    std::cout << "AMateria copy constructor" << std::endl;
     *this = other;
 }
 
 AMateria &AMateria::operator=(AMateria const &other)
 {
-    std::cout << "AMateria assignment operator" << std::endl;
     if (this != &other)
     {
         type = other.type;
@@ -36,12 +34,12 @@ AMateria &AMateria::operator=(AMateria const &other)
 
 AMateria::~AMateria()
 {
-    std::cout << "AMateria destructor" << std::endl;
+
 }
 
 AMateria::AMateria(std::string const & type) : type(type)
 {
-    std::cout << "AMateria parameterized constructor" << std::endl;
+    
 }
 
 std::string const &AMateria::getType() const

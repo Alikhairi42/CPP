@@ -14,18 +14,16 @@
 
 Cure::Cure() : AMateria("cure") 
 {
-    std::cout << "Cure default constructor" << std::endl;
+
 }
 
 Cure::Cure(const Cure &other) : AMateria("cure")
 {
-    std::cout << "Cure copy constructor" << std::endl;
     *this =other;
 }
 
 Cure &Cure::operator=(const Cure &other)
 {
-    std::cout << "Cure assignment operator" << std::endl;
     if (this != &other)
     {
         this->type = other.type;
@@ -35,7 +33,7 @@ Cure &Cure::operator=(const Cure &other)
 
 Cure::~Cure() 
 {
-    std::cout << "Cure destructor" << std::endl;
+    
 }
 
 AMateria* Cure::clone() const

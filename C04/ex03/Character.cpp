@@ -10,29 +10,28 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <iostream>
 #include "Character.hpp"
 
 Character::Character()
 {
     i = 0;
-    std::cout << "Character default constructor" << std::endl;
     name = "Default";
-    for(int i=0;i<4;i++)
+    for(int i=0; i<4; i++)
         inventory[i] = NULL;
 }
 
 Character::Character(std::string const &name) : name(name)
 {
     i = 0;
-    std::cout << "Character parameterized constructor" << std::endl;
     for(int i = 0; i < 4; i++)
         inventory[i] = NULL;
 }
 
 Character::Character(const Character &other)
 {
-    std::cout << "Character copy constructor" << std::endl;
+    i = 0;
+    for(int i = 0; i < 4; i++)
+        inventory[i] = NULL;
     *this = other;
 }
 
@@ -43,6 +42,8 @@ Character &Character::operator=(const Character &other)
         name = other.name;
         for (int i = 0; i < 4; i++)
         {
+            if(inventory[i])
+                delete inventory[i];
             if (other.inventory[i])
                 inventory[i] = other.inventory[i]->clone();
             else
@@ -65,17 +66,26 @@ void Character::equip(AMateria* m)
 
     for (int i = 0; i < 4; i++)
     {
-        if (inventory[i] == NULL)
+        if (!inventory[i])
         {
             inventory[i] = m;
-            break;
+            return;
+        }
+    }
+    for (int i = 0; i < 4; i++)
+    {
+        if (inventory[i])
+        {
+            delete inventory[i];
+            inventory[i] = m;     
+            return;
         }
     }
 }
 
 void Character::unequip(int idx)
 {
-    if (idx < 0 || idx >= 4)
+    if (idx < 0 || idx >= 4 || !inventory[idx])
         return;
     gr[i] = inventory[idx];
     i++;
@@ -87,15 +97,20 @@ void Character::use(int idx, ICharacter& target)
     if (idx < 0 || idx >= 4)
         return;
 
-    if (inventory[idx])
+    // if (inventory[idx])
         inventory[idx]->use(target);
 }
 
 Character::~Character()
 {
-     for(int k = 0; k < i; i++)
-        delete gr[k];
     for(int i = 0; i < 4; i++)
-        delete inventory[i];
-    std::cout << "Character destructor" << std::endl;
+    {
+        if(inventory[i])
+            delete inventory[i];
+    }
+    for(int k = 0; k < i; i++)
+    {   
+        if(gr[k])
+            delete gr[k];
+    }
 }

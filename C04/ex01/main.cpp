@@ -19,7 +19,7 @@
 
 int main() 
 {
-    const int N = 10;
+    const int N = 4;
 	std::cout << "---- Array Test ----\n";
     Animal* animals[N];
     for (int i = 0; i < N; i++) 
@@ -38,7 +38,7 @@ int main()
     Dog d2(d1);
     Dog d3;
     d3 = d1;
-
+    std::cout << "\n---- Deep Copy Test (Cat) leaks ----\n";
     Cat c1;
     Cat c2(c1);
     Cat c3;

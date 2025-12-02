@@ -20,11 +20,12 @@ int main()
 {
     Cat kitty;
     Dog doggy;
-    Animal* animals[2];
+    const int N = 2;
+    Animal* animals[N];
     animals[0] = &kitty;
     animals[1] = &doggy;
 
-    for (int i = 0; i < 2; ++i)
+    for (int i = 0; i < N; ++i)
     {
         std::cout << animals[i]->getType() << " says: ";
         animals[i]->makeSound();
