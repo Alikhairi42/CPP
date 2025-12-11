@@ -6,7 +6,7 @@
 /*   By: a-khairi <a-khairi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/08 15:20:04 by a-khairi          #+#    #+#             */
-/*   Updated: 2025/12/11 16:34:32 by a-khairi         ###   ########.fr       */
+/*   Updated: 2025/12/11 17:04:22 by a-khairi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ int main()
     try
     {
         //Bureaucrat
-        Bureaucrat ali("ali",6);
+        Bureaucrat ali("ali",200);
         Bureaucrat abdo("abdo",6);
         Bureaucrat abdelali("abdelali",122);
         //intern
@@ -45,9 +45,12 @@ int main()
         //PresidentialPardonForm
         abdelali.signForm(*Form_3);
         abdelali.executeForm(*Form_3);
-        // check error 
-        ali.signForm(*Form_0);
-        ali.executeForm(*Form_0);
+        // check error
+        if(Form_0)
+        {
+            ali.signForm(*Form_0);
+            ali.executeForm(*Form_0);
+        }
         
         delete Form_1;
         delete Form_2;
