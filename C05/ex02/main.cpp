@@ -6,7 +6,7 @@
 /*   By: a-khairi <a-khairi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/08 15:20:04 by a-khairi          #+#    #+#             */
-/*   Updated: 2025/12/10 17:36:46 by a-khairi         ###   ########.fr       */
+/*   Updated: 2025/12/15 19:54:31 by a-khairi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,8 +23,8 @@ int main()
     try
     {
         //Bureaucrat
-        Bureaucrat ali("ali",6);
-        Bureaucrat abdo("abdo",6);
+        Bureaucrat ali("ali",4);
+        Bureaucrat abdo("abdo",138);
         Bureaucrat abdelali("abdelali",122);
         
         //Forms
