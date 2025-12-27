@@ -6,7 +6,7 @@
 /*   By: a-khairi <a-khairi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/24 16:55:46 by a-khairi          #+#    #+#             */
-/*   Updated: 2025/12/24 17:23:34 by a-khairi         ###   ########.fr       */
+/*   Updated: 2025/12/27 14:17:35 by a-khairi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,8 +25,9 @@ void iter(T *arr_ad ,size_t length , F fun)
          fun(arr_ad[i]);
 }
 template <typename T>
-void print_arr(T &index)
+void print_arr(T const &index)
 {
     std::cout << index << " , ";
 }
+
 #endif
