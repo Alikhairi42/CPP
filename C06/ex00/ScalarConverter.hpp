@@ -17,15 +17,18 @@
 #include <string>
 #include <climits>
 #include <sstream>
+#include <cstdlib>
+#include <iomanip>
 
 class ScalarConverter 
 {
-public:
-    ScalarConverter();
-    ~ScalarConverter();
-    ScalarConverter(const ScalarConverter& other);
-    ScalarConverter& operator=(const ScalarConverter& other);
-    static void convert(const std::string& literal);
+    private:
+        ScalarConverter();
+        ~ScalarConverter();
+        ScalarConverter(const ScalarConverter& other);
+        ScalarConverter& operator=(const ScalarConverter& other);
+    public:
+        static void convert(const std::string& literal);
 };
 
 #endif
