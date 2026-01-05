@@ -26,6 +26,10 @@ int main()
         test_1[1] = 17;
         test_1[2] = 19;
         std::cout << "test_1[2] = " << test_1[2] << std::endl;
+        
+        std::cout << "--- Test Array of Int const ---" << std::endl;
+        const Array<int> test(test_1);
+        std::cout << "test[2] = " << test[2] << std::endl;
 
         std::cout << "\n--- Test Array of String ---" << std::endl;
         Array<std::string> test_2(3);
