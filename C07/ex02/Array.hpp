@@ -14,7 +14,6 @@
 #define Array_hpp
 
 #include <iostream>
-
 template <typename T>
 class Array
 {

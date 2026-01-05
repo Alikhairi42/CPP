@@ -43,16 +43,16 @@ int main()
         std::cout << "Copy ass_copy[0]:  " << ass_copy[0] << " (should be c++)" << std::endl;
         
         std::cout << "\n--- Test Exception ---" << std::endl;
-        std::cout << "Trying to access index 5..." << std::endl;
+        std::cout << "Trying to access index 5 ";
+        std::cout << "and size of this arr is..." << test_2.size()<<std::endl;
         std::cout << test_2[5] << std::endl;
         
         std::cout << "This line will NOT be printed"; 
     }
-    catch(...)
+    catch(std::exception &e)
     {
-        std::cerr << "\nException Caught: out of range" << std::endl;
+        std::cerr << e.what() << std::endl;
         return (1);
     }
-    
     return (0);
 }

@@ -24,6 +24,5 @@ int main()
     std::cout << "String array: ";
     iter(strings, 3, print_arr<std::string>);
     std::cout << std::endl;
-
     return 0;
 }

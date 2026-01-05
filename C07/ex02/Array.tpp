@@ -39,21 +39,20 @@ Array<T>::Array(const Array &other)
 template <typename T>
 Array<T> &Array<T>::operator=(const Array &other)
 {
-    if(this != &other)
+    if (this != &other)
     {
-        if(other.n > 0)
+        T* new_array = NULL;
+        if (other.n > 0)
         {
-            if(array)
-                delete[] array;
-            array = new T[other.n];
+            new_array = new T[other.n]();
             for (unsigned int i = 0; i < other.n; i++)
-                array[i] = other.array[i];
-            n = other.n;
+                new_array[i] = other.array[i];
         }
-        else
-            array = NULL;
+        delete[] array;
+        array = new_array;
+        n = other.n;
     }
-    return (*this);
+    return *this;
 }
 
 template <typename T>
@@ -66,7 +65,7 @@ template <typename T>
 T& Array<T>::operator[](unsigned int index)
 {
     if(index >= n || array == NULL)
-        throw 0;
+        throw std::out_of_range("Index out of bounds");
     else
         return array[index];
 }
