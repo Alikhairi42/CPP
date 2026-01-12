@@ -23,15 +23,17 @@ class Span
     private:
         std::vector<int> _numbers;
         unsigned int     _maxSize;
-
-    public:
         Span();                         
+    public:
         Span(unsigned int n); 
         Span(const Span &other);
         Span &operator=(const Span &other);
         ~Span();
 
         void addNumber(int number);
+        int shortestSpan();
+        int longestSpan();
+        
         
         template <typename Iterator>
         void addNumbers(Iterator begin, Iterator end) 
@@ -44,8 +46,6 @@ class Span
             _numbers.insert(_numbers.end(), begin, end);
         }
 
-        int shortestSpan();
-        int longestSpan();
 };
 
 #endif

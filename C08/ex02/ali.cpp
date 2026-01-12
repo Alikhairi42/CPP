@@ -8,7 +8,7 @@ int main ()
     l.push(12);
     l.push(12);
     l.push(12);
-    l.push(12);
+    l.push(22);
     std::cout<< l.top() << std::endl;
     l.pop();
     std::cout<< l.top() << std::endl;
