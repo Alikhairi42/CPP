@@ -46,15 +46,32 @@ static void parsing_data(std::ifstream &file, std::map<std::string, float> &btc)
     }
 }
 
+
+void BitcoinExchange::loadDatabase()
+{
+    std::ifstream file("data.csv"); 
+    if(!file.is_open()) {
+        std::cerr << "Error: could not open database file.\n";
+        return;
+    }
+
+    std::string line;
+    std::getline(file, line); 
+    parsing_data(file, this->_data);
+}
 static bool isValidDate(const std::string& date)
 {
-    if (date.length() != 10) return false;
-    if (date[4] != '-' || date[7] != '-') return false;
+    if (date.length() != 10) 
+        return false;
+    if (date[4] != '-' || date[7] != '-') 
+        return false;
 
     // Check wach kolchi arqam
     for (int i = 0; i < 10; i++) {
-        if (i == 4 || i == 7) continue;
-        if (!std::isdigit(date[i])) return false;
+        if (i == 4 || i == 7) 
+            continue;
+        if (!std::isdigit(date[i])) 
+            return false;
     }
 
     int year  = std::atoi(date.substr(0, 4).c_str());
@@ -76,24 +93,11 @@ static bool isValidDate(const std::string& date)
     return true;
 }
 
-void BitcoinExchange::loadDatabase()
-{
-    std::ifstream file("data.csv"); 
-    if(!file.is_open()) {
-        std::cerr << "Error: could not open database file.\n";
-        return;
-    }
-
-    std::string line;
-    std::getline(file, line); 
-    parsing_data(file, this->_data);
-}
-
 void BitcoinExchange::find_and_calculate(const std::string& date, float value)
 {
     std::map<std::string, float>::iterator it = _data.lower_bound(date);
 
-    if (it == _data.begin() && it->first > date) { // Fixed Logic
+    if (it == _data.begin() && it->first > date) {
         std::cerr << "Error: date too old => " << date << std::endl;
         return;
     }
