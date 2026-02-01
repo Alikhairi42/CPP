@@ -6,7 +6,7 @@
 /*   By: a-khairi <a-khairi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/30 14:44:23 by a-khairi          #+#    #+#             */
-/*   Updated: 2025/12/30 15:31:04 by a-khairi         ###   ########.fr       */
+/*   Updated: 2026/01/31 13:09:03 by a-khairi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,13 +35,13 @@ void Span::addNumber(int number)
     if (_numbers.size() < _maxSize)
         _numbers.push_back(number);
     else
-        throw std::exception();
+        throw std::runtime_error("Span limit reached!");
 }
 
 int Span::longestSpan() 
 {
     if (_numbers.size() <= 1)
-        throw std::exception();
+        throw std::runtime_error("Not enough elements to calculate span.");
 
     std::vector<int>::iterator max = std::max_element(_numbers.begin(), _numbers.end());
     std::vector<int>::iterator min = std::min_element(_numbers.begin(), _numbers.end());
@@ -51,7 +51,7 @@ int Span::longestSpan()
 int Span::shortestSpan() 
 {
     if (_numbers.size() <= 1)
-        throw std::exception();
+        throw std::runtime_error("Not enough elements to calculate span.");
 
     std::vector<int> tmp = _numbers;
     std::sort(tmp.begin(), tmp.end());

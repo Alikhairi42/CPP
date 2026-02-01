@@ -6,7 +6,7 @@
 /*   By: a-khairi <a-khairi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/30 14:24:45 by a-khairi          #+#    #+#             */
-/*   Updated: 2025/12/30 15:30:40 by a-khairi         ###   ########.fr       */
+/*   Updated: 2026/01/31 13:13:02 by a-khairi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@
 #include <exception>
 #include <iostream>
 #include <algorithm>
+#include <ctime>  
 
 class Span
 {
@@ -41,7 +42,7 @@ class Span
             unsigned int distance = std::distance(begin, end);
         
             if (_numbers.size() + distance > _maxSize)
-                throw std::exception();
+                throw std::runtime_error("No space left!");
             
             _numbers.insert(_numbers.end(), begin, end);
         }
