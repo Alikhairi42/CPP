@@ -6,7 +6,7 @@
 /*   By: a-khairi <a-khairi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/07 16:07:55 by a-khairi          #+#    #+#             */
-/*   Updated: 2026/01/07 17:51:10 by a-khairi         ###   ########.fr       */
+/*   Updated: 2026/02/03 17:12:05 by a-khairi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,6 @@ class MutantStack : public std::stack<T>
     ~MutantStack(); 
     
     typedef typename std::stack<T>::container_type::iterator iterator;
-    typedef typename std::stack<T>::container_type::const_iterator const_iterator;
     
     iterator begin();
     iterator end();

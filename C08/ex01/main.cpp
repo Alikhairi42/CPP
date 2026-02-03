@@ -6,12 +6,11 @@
 /*   By: a-khairi <a-khairi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/30 15:29:05 by a-khairi          #+#    #+#             */
-/*   Updated: 2026/01/31 13:07:04 by a-khairi         ###   ########.fr       */
+/*   Updated: 2026/02/03 17:36:46 by a-khairi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Span.hpp"
-#include <numeric>
 
 int main() {
     
