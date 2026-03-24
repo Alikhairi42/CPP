@@ -8,13 +8,17 @@
 class PmergeMe
 {
     private:
-    public :
+        int _straggler;
+        bool _hasStraggler;
         std::vector<int> a_vector;
         std::deque<int> b_deque;
+    public :
         void parsing(std::string args);
-        // void sortVector();
-        // void sortDeque();
-        // void binarySearch();
-        // void printBeforeAfter();
+        void sortVector();
+        std::vector<int> jacobsthal_vector(int n);
+        std::deque<int> jacobsthal_deque(int n);
+        void sortDeque();
+        void displayBefore() const;
+        void displayAfter() const;
 };
 #endif
