@@ -20,175 +20,178 @@ void PmergeMe::parsing(std::string args)
     b_deque.push_back(static_cast<int>(val));
 }
 
-std::vector<int> PmergeMe::jacobsthal_vector(int n)
-{
+std::vector<int> PmergeMe::jacobsthal_vector(int n){
+
     std::vector<int> jacob;
-    int j_prev2 = 1;
-    int j_prev1 = 1;
-    
-    while (true){
-        int j_next = j_prev1 + 2 * j_prev2;
+    int j1 = 1;
+    int j2 = 1;
 
-        if(j_next >= n) {
-            jacob.push_back(j_next); 
+    while (true)
+    {
+        int j_prev = j1 + 2 * j2;
+        
+        if(j_prev >= n)
+        {
+            jacob.push_back(j_prev);
             break;
         }
-        jacob.push_back(j_next);
-        j_prev2 = j_prev1;
-        j_prev1 = j_next;
+
+        jacob.push_back(j_prev);
+        j2 = j1;
+        j1 = j_prev;
     }
     return jacob;
 }
 
-std::deque<int> PmergeMe::jacobsthal_deque(int n)
-{
+std::deque<int> PmergeMe::jacobsthal_deque(int n){
+
     std::deque<int> jacob;
-    int j_prev2 = 1;
-    int j_prev1 = 1;
-    
-    while (true){
-        int j_next = j_prev1 + 2 * j_prev2;
+    int j1 = 1;
+    int j2 = 1;
 
-        if(j_next >= n) {
-            jacob.push_back(j_next); 
+    while (true)
+    {
+        int j_prev = j1 + 2 * j2;
+        
+        if(j_prev >= n)
+        {
+            jacob.push_back(j_prev);
             break;
         }
-        jacob.push_back(j_next);
-        j_prev2 = j_prev1;
-        j_prev1 = j_next;
+
+        jacob.push_back(j_prev);
+        j2 = j1;
+        j1 = j_prev;
     }
     return jacob;
 }
+
+//------------------------//
+
 void PmergeMe::sortVector()
 {
-    _hasStraggler = false;
-    _straggler = -1;
-
-    if (a_vector.size() % 2 != 0) {
+    if(a_vector.size() % 2 != 0)
+    {
         _straggler = a_vector.back();
         _hasStraggler = true;
         a_vector.pop_back();
     }
 
+    //step 1
     std::vector<std::pair<int,int> > pairs;
-    for(size_t i = 0; i < a_vector.size(); i += 2) {
+    for(size_t i = 0; i < a_vector.size(); i += 2)
+    {
         if(a_vector[i] > a_vector[i + 1])
             pairs.push_back(std::make_pair(a_vector[i], a_vector[i + 1]));
         else
-            pairs.push_back(std::make_pair(a_vector[i + 1], a_vector[i]));   
+            pairs.push_back(std::make_pair(a_vector[i + 1], a_vector[i]));
     }
-    
-    // setp 2
-    std::sort(pairs.begin(), pairs.end());
-    std::vector<int> main_chain;
-    std::vector<int> pend;
-    for (size_t i = 0; i < pairs.size(); i++) {
-        main_chain.push_back(pairs[i].first);
-        pend.push_back(pairs[i].second);
+
+    //step 2
+    std::sort(pairs.begin(),pairs.end());
+    std::vector<int> winner;
+    std::vector<int> loser;
+    for(size_t i = 0; i < pairs.size(); i++)
+    {
+        winner.push_back(pairs[i].first);
+        loser.push_back(pairs[i].second);
     }
-    main_chain.insert(main_chain.begin(), pend[0]);
+    winner.insert(winner.begin(),loser[0]);
 
-    // step 3
-    std::vector<int> seq = jacobsthal_vector((int)pend.size());//[3][5][11]
-    std::vector<int> index_order;
-    int last_j = 1;
-    for(size_t i = 0; i < seq.size(); i++){
-        int frist_index = seq[i];
+    //setp 3
+    std::vector<int> seq = jacobsthal_vector(loser.size());
+    std::vector<int> index_vec;
+    int start = 1;
+    for(size_t i = 0; i < loser.size();i++)
+    {
+        int first_index_3 = seq[i];
 
-        int pos = frist_index - 1;//
-        while(pos >= last_j){
-            if(pos < (int)pend.size()){
-                index_order.push_back(pos);
-            }
+        int pos = first_index_3 - 1;
+        while(pos >= start)
+        {
+            if(pos < (int)loser.size())//
+                index_vec.push_back(pos);
             pos--;
         }
-        last_j = frist_index;
+        start = first_index_3;
     }
-    int pos = pend.size() - 1;
-    while (pos >= last_j) {
-         index_order.push_back(pos);
-        pos--;
-    }
-    // step 4 
-    for(size_t i = 0; i < index_order.size(); i++){
-        int indx = pend[index_order[i]];
 
-        std::vector<int>::iterator it = std::lower_bound(main_chain.begin(),main_chain.end(),indx);
-        main_chain.insert(it,indx);
-        
+    //step  4
+    for(size_t i = 0; i < index_vec.size();i++)
+    {
+        std::vector<int>::iterator it = std::lower_bound(winner.begin(),winner.end(),loser[index_vec[i]]);
+        winner.insert(it,loser[index_vec[i]]);
     }
-    if (_hasStraggler) {
-        std::vector<int>::iterator it = std::lower_bound(main_chain.begin(), main_chain.end(), _straggler);
-        main_chain.insert(it, _straggler);
+    if(_hasStraggler)
+    {
+        std::vector<int>::iterator it = std::lower_bound(winner.begin(),winner.end(),_straggler);
+        winner.insert(it,_straggler);
     }
-    a_vector = main_chain;
+    a_vector = winner;
 }
 
-//-----------------------------------//
 void PmergeMe::sortDeque()
 {
-    _hasStraggler = false;
-    _straggler = -1;
-
-    if (b_deque.size() % 2 != 0) {
+    if(b_deque.size() % 2 != 0)
+    {
         _straggler = b_deque.back();
         _hasStraggler = true;
         b_deque.pop_back();
     }
 
+    //step 1
     std::deque<std::pair<int,int> > pairs;
-    for(size_t i = 0; i < b_deque.size(); i += 2) {
+    for(size_t i = 0; i < b_deque.size(); i += 2)
+    {
         if(b_deque[i] > b_deque[i + 1])
             pairs.push_back(std::make_pair(b_deque[i], b_deque[i + 1]));
         else
-            pairs.push_back(std::make_pair(b_deque[i + 1], b_deque[i]));   
+            pairs.push_back(std::make_pair(b_deque[i + 1], b_deque[i]));
     }
-    
-    // setp 2
-    std::sort(pairs.begin(), pairs.end());
-    std::deque<int> main_chain;
-    std::deque<int> pend;
-    for (size_t i = 0; i < pairs.size(); i++) {
-        main_chain.push_back(pairs[i].first);
-        pend.push_back(pairs[i].second);
+
+    //step 2
+    std::sort(pairs.begin(),pairs.end());
+    std::deque<int> winner;
+    std::deque<int> loser;
+    for(size_t i = 0; i < pairs.size(); i++)
+    {
+        winner.push_back(pairs[i].first);
+        loser.push_back(pairs[i].second);
     }
-    main_chain.insert(main_chain.begin(), pend[0]);
+    winner.insert(winner.begin(),loser[0]);
 
-    // step 3
-    std::deque<int> seq = jacobsthal_deque((int)pend.size());//[3][5][11]
-    std::deque<int> index_order;
-    int last_j = 1;
-    for(size_t i = 0; i < seq.size(); i++){
-        int frist_index = seq[i];
+    //setp 3
+    std::deque<int> seq = jacobsthal_deque(loser.size());
+    std::deque<int> index_vec;
+    int start = 1;
+    for(size_t i = 0; i < loser.size();i++)
+    {
+        int first_index_3 = seq[i];
 
-        int pos = frist_index - 1;//
-        while(pos >= last_j){
-            if(pos < (int)pend.size()){
-                index_order.push_back(pos);
-            }
+        int pos = first_index_3 - 1;
+        while(pos >= start)
+        {
+            if(pos < (int)loser.size())//
+                index_vec.push_back(pos);
             pos--;
         }
-        last_j = frist_index;
+        start = first_index_3;
     }
-    int pos = pend.size() - 1;
-    while (pos >= last_j) {
-         index_order.push_back(pos);
-        pos--;
-    }
-    // step 4 
-    for(size_t i = 0; i < index_order.size(); i++){
-        int indx = pend[index_order[i]];
 
-        std::deque<int>::iterator it = std::lower_bound(main_chain.begin(),main_chain.end(),indx);
-        main_chain.insert(it,indx);
-        
+    //step  4
+    for(size_t i = 0; i < index_vec.size();i++)
+    {
+        std::deque<int>::iterator it = std::lower_bound(winner.begin(),winner.end(),loser[index_vec[i]]);
+        winner.insert(it,loser[index_vec[i]]);
     }
-    if (_hasStraggler) {
-        std::deque<int>::iterator it = std::lower_bound(main_chain.begin(), main_chain.end(), _straggler);
-        main_chain.insert(it, _straggler);
+    if(_hasStraggler)
+    {
+        std::deque<int>::iterator it = std::lower_bound(winner.begin(),winner.end(),_straggler);
+        winner.insert(it,_straggler);
     }
-    b_deque = main_chain;
+    b_deque = winner;
 }
+//-----------------------------------//
 
 void PmergeMe::displayBefore() const
 {
