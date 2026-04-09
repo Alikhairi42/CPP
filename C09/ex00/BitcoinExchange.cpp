@@ -66,11 +66,10 @@ static bool isValidDate(const std::string& date)
     if (date[4] != '-' || date[7] != '-') 
         return false;
 
-    // Check wach kolchi arqam
     for (int i = 0; i < 10; i++) {
         if (i == 4 || i == 7) 
             continue;
-        if (!std::isdigit(date[i])) 
+        else if (!std::isdigit(date[i])) 
             return false;
     }
 
@@ -83,13 +82,7 @@ static bool isValidDate(const std::string& date)
 
     if ((month == 4 || month == 6 || month == 9 || month == 11) && day > 30)
         return false;
-
-    if (month == 2) {
-        bool isLeap = (year % 4 == 0 && (year % 100 != 0 || year % 400 == 0));
-        if (isLeap && day > 29) return false;
-        if (!isLeap && day > 28) return false;
-    }
-
+    
     return true;
 }
 
@@ -131,7 +124,8 @@ void BitcoinExchange::parsing_input(std::ifstream &file)
     std::string line;
     while (std::getline(file, line))
     {
-        if (line.empty()) continue;
+        if (line.empty()) 
+            continue;
 
         size_t pos = line.find('|');
         if (pos != std::string::npos) 

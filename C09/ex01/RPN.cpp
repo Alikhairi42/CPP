@@ -1,15 +1,31 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   RPN.cpp                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: a-khairi <a-khairi@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/04/09 12:15:33 by a-khairi          #+#    #+#             */
+/*   Updated: 2026/04/09 12:15:33 by a-khairi         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "RPN.hpp"
+
 RPN::RPN(){}
+
 RPN::RPN(const RPN &other)
 {
     *this = other;
 }
+
 RPN &RPN::operator=(const RPN &other)
 {
     if(this != &other)
         this->rpn = other.rpn;
     return(*this);
 }
+
 RPN::~RPN(){}
 
 void RPN::processExpression(std::string expr) 
@@ -42,11 +58,11 @@ void RPN::processExpression(std::string expr)
                 rpn.push(a * b);
             else if (expr[i] == '/') 
             {
-            if (b == 0) 
-            {
-                std::cerr << "Error" << std::endl;
-                return;
-            }
+                if (b == 0) 
+                {
+                    std::cerr << "Error" << std::endl;
+                    return;
+                }
                 rpn.push(a / b);
             }
         } 

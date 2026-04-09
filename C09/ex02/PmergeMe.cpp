@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   PmergeMe.cpp                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: a-khairi <a-khairi@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/04/09 12:15:48 by a-khairi          #+#    #+#             */
+/*   Updated: 2026/04/09 12:15:48 by a-khairi         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "PmergeMe.hpp"
 
 void PmergeMe::parsing(std::string args)
@@ -99,7 +111,7 @@ void PmergeMe::sortVector()
     winner.insert(winner.begin(),loser[0]);
 
     //setp 3
-    std::vector<int> seq = jacobsthal_vector(loser.size());
+    std::vector<int> seq = jacobsthal_vector(loser.size());//[3],[5],[11]
     std::vector<int> index_vec;
     int start = 1;
     for(size_t i = 0; i < loser.size();i++)
