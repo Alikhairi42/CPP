@@ -12,6 +12,28 @@
 
 #include "PmergeMe.hpp"
 
+PmergeMe::PmergeMe()
+{
+    _straggler = 0;
+    _hasStraggler = false;
+}
+PmergeMe::PmergeMe(const PmergeMe &other){
+    *this = other;
+}
+PmergeMe &PmergeMe::operator=(const PmergeMe &other){
+    if(this == &other)
+    {   
+        _straggler = other._straggler;
+        _hasStraggler = other._hasStraggler;
+        a_vector = other.a_vector;
+        b_deque = other.b_deque;
+    }
+    return(*this);
+}
+PmergeMe::~PmergeMe(){
+
+}
+
 void PmergeMe::parsing(std::string args)
 {
     if(args.empty())
@@ -108,7 +130,8 @@ void PmergeMe::sortVector()
         winner.push_back(pairs[i].first);
         loser.push_back(pairs[i].second);
     }
-    winner.insert(winner.begin(),loser[0]);
+    if(!loser.empty())
+        winner.insert(winner.begin(),loser[0]);
 
     //setp 3
     std::vector<int> seq = jacobsthal_vector(loser.size());//[3],[5],[11]
@@ -170,7 +193,8 @@ void PmergeMe::sortDeque()
         winner.push_back(pairs[i].first);
         loser.push_back(pairs[i].second);
     }
-    winner.insert(winner.begin(),loser[0]);
+    if(!loser.empty())
+        winner.insert(winner.begin(),loser[0]);
 
     //setp 3
     std::deque<int> seq = jacobsthal_deque(loser.size());
