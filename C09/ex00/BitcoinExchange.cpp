@@ -59,6 +59,8 @@ void BitcoinExchange::loadDatabase()
     std::getline(file, line); 
     parsing_data(file, this->_data);
 }
+
+
 static bool isValidDate(const std::string& date)
 {
     if (date.length() != 10) 

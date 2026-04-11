@@ -144,7 +144,7 @@ void PmergeMe::sortVector()
         int pos = first_index_3 - 1;
         while(pos >= start)
         {
-            if(pos < (int)loser.size())//
+            if(pos < (int)loser.size())
                 index_vec.push_back(pos);
             pos--;
         }

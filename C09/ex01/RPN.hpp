@@ -16,6 +16,7 @@
 #include <iostream>
 #include <stack>
 #include <algorithm>
+
 class RPN
 {
     private:
