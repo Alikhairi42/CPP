@@ -32,8 +32,8 @@ class PmergeMe
         ~PmergeMe();
         void parsing(std::string args);
         void sortVector();
-        std::vector<int> jacobsthal_vector(int n);
-        std::deque<int> jacobsthal_deque(int n);
+        std::vector<int> jacobsthal(int n);
+        std::vector<int> buildInsertionOrder(int loser_size);
         void sortDeque();
         void displayBefore() const;
         void displayAfter() const;
